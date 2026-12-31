@@ -56,6 +56,12 @@ export async function POST(req: Request) {
       message,
     });
 
+        const normalizedTools = result.toolsCalled.map((t) => ({
+      ...t,
+      tool: t.toolName,
+      args: t.argsSanitized,
+    }));
+
     // Registra observabilidade / telemetria (AgentTrace) no PostgreSQL
     try {
       await db.agentTrace.create({
@@ -63,7 +69,7 @@ export async function POST(req: Request) {
           restaurantId: restaurant.id,
           userMessage: message,
           assistantResponse: result.assistantResponse,
-          toolsCalled: result.toolsCalled as object,
+          toolsCalled: normalizedTools as object,
           stepsCount: result.stepsCount,
           totalLatencyMs: result.totalLatencyMs,
           modelName: result.modelName,
@@ -77,10 +83,12 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: true,
       response: result.assistantResponse,
-      toolsCalled: result.toolsCalled,
+      assistantResponse: result.assistantResponse,
+      toolsCalled: normalizedTools,
       stepsCount: result.stepsCount,
       totalLatencyMs: result.totalLatencyMs,
       modelName: result.modelName,
+      hasError: result.hasError,
     });
   } catch (error: unknown) {
     console.error("Erro na rota /api/agent:", error);
