@@ -4,6 +4,8 @@ import { z } from "zod";
 import { runSupportAgent } from "@/lib/agent/orchestrator";
 import { db } from "@/lib/prisma";
 
+export const maxDuration = 60;
+
 const agentRequestSchema = z.object({
   slug: z.string().trim().min(1, { message: "Slug do restaurante é obrigatório." }),
   message: z.string().trim().min(1, { message: "Mensagem do usuário é obrigatória." }),
