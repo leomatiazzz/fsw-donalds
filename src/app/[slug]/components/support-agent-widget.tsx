@@ -261,7 +261,7 @@ export const SupportAgentWidget: React.FC<SupportAgentWidgetProps> = ({
                     variant="outline"
                     className="border-primary/30 bg-primary/10 text-[10px] font-semibold text-primary"
                   >
-                    Gemini 3.8 Flash
+                    Gemini 3.5 Flash Lite
                   </Badge>
                 </div>
                 <SheetDescription className="text-xs text-muted-foreground">
